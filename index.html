@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Free, simple study tools for Bangla-speaking students.">
+  <title>Bangla Study Toolkit</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <nav><a class="brand" href="#">📚 Bangla Study Toolkit</a><span>Free learning tools</span></nav>
+    <div class="intro">
+      <p class="eyebrow">LEARN • PLAN • PRACTISE</p>
+      <h1>Your little helper for better study days.</h1>
+      <p>Simple tools for students, made with care. Works on phones and computers.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="grid">
+      <article class="card">
+        <h2>🔤 Vocabulary helper</h2>
+        <p>Look up a word in your personal mini-dictionary.</p>
+        <label for="word">Enter an English word</label>
+        <input id="word" placeholder="e.g. knowledge">
+        <button id="lookup">Look up word</button>
+        <p id="meaning" class="result" aria-live="polite">Try: knowledge, beautiful, book, school, friend, water.</p>
+      </article>
+
+      <article class="card">
+        <h2>🗓️ Study planner</h2>
+        <p>Add a task and tick it off when you're done. Your list stays on this device.</p>
+        <form id="task-form">
+          <label for="task">Study task</label>
+          <input id="task" placeholder="e.g. Read chapter 2" required maxlength="100">
+          <button type="submit">Add task</button>
+        </form>
+        <ul id="tasks" class="tasks"></ul>
+      </article>
+
+      <article class="card">
+        <h2>➗ Quick calculator</h2>
+        <p>Calculate basic sums, differences, products and divisions.</p>
+        <div class="calc">
+          <input id="num1" type="number" placeholder="First number">
+          <select id="operator" aria-label="Operation">
+            <option value="+">+</option><option value="-">−</option>
+            <option value="*">×</option><option value="/">÷</option>
+          </select>
+          <input id="num2" type="number" placeholder="Second number">
+        </div>
+        <button id="calculate">Calculate</button>
+        <p id="answer" class="result" aria-live="polite">Your answer will appear here.</p>
+      </article>
+
+      <article class="card">
+        <h2>⏱️ Focus timer</h2>
+        <p>Try a 25-minute focus session, then take a short break.</p>
+        <div id="timer" class="timer" aria-live="polite">25:00</div>
+        <div class="button-row">
+          <button id="start">Start</button><button id="pause" class="secondary">Pause</button>
+          <button id="reset" class="secondary">Reset</button>
+        </div>
+      </article>
+    </section>
+    <section class="note">
+      <h2>Keep learning, one step at a time 🌱</h2>
+      <p>This is a beginner-friendly community project. You can suggest improvements, translate words, fix bugs, or add new study tools.</p>
+    </section>
+  </main>
+  <footer>Made for learners • Free and open source • <span id="year"></span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
