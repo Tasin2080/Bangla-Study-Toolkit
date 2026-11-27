@@ -3,73 +3,95 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Free, simple study tools for Bangla-speaking students.">
+  <meta name="description" content="Free study tools, Bangla-English vocabulary, quizzes and a study planner for learners.">
+  <meta name="theme-color" content="#176b55">
   <title>Bangla Study Toolkit</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="hero">
-    <nav><a class="brand" href="#">📚 Bangla Study Toolkit</a><span>Free learning tools</span></nav>
-    <div class="intro">
-      <p class="eyebrow">LEARN • PLAN • PRACTISE</p>
-      <h1>Your little helper for better study days.</h1>
-      <p>Simple tools for students, made with care. Works on phones and computers.</p>
+<header class="top">
+  <nav class="nav wrap">
+    <a class="brand" href="#"><span class="logo">📚</span> <span data-en="Bangla Study Toolkit" data-bn="বাংলা স্টাডি টুলকিট">Bangla Study Toolkit</span></a>
+    <div class="nav-actions">
+      <button id="language" class="outline" type="button">বাংলা</button>
+      <button id="theme" class="outline" type="button" aria-label="Toggle dark mode">🌙</button>
     </div>
-  </header>
+  </nav>
+  <section class="hero wrap">
+    <p class="tag" data-en="LEARN • PRACTISE • GROW" data-bn="শিখুন • অনুশীলন করুন • এগিয়ে যান">LEARN • PRACTISE • GROW</p>
+    <h1 data-en="Make every study session count." data-bn="প্রতিটি পড়ার সময়কে কাজে লাগান।">Make every study session count.</h1>
+    <p data-en="Simple, free learning tools for students — designed for phones and computers." data-bn="শিক্ষার্থীদের জন্য সহজ ও বিনামূল্যের শেখার সরঞ্জাম — মোবাইল ও কম্পিউটারে ব্যবহারযোগ্য।">Simple, free learning tools for students — designed for phones and computers.</p>
+    <a class="hero-link" href="#tools" data-en="Explore study tools ↓" data-bn="পড়াশোনার সরঞ্জাম দেখুন ↓">Explore study tools ↓</a>
+  </section>
+</header>
 
-  <main>
-    <section class="grid">
-      <article class="card">
-        <h2>🔤 Vocabulary helper</h2>
-        <p>Look up a word in your personal mini-dictionary.</p>
-        <label for="word">Enter an English word</label>
-        <input id="word" placeholder="e.g. knowledge">
-        <button id="lookup">Look up word</button>
-        <p id="meaning" class="result" aria-live="polite">Try: knowledge, beautiful, book, school, friend, water.</p>
-      </article>
+<main class="wrap">
+  <section class="welcome panel">
+    <div><p class="eyebrow" data-en="YOUR STUDY SPACE" data-bn="আপনার পড়ার জায়গা">YOUR STUDY SPACE</p>
+      <h2 data-en="Small steps add up." data-bn="ছোট ছোট পদক্ষেপেই বড় অগ্রগতি।">Small steps add up.</h2>
+      <p data-en="Choose one task, focus for a while, and celebrate your progress." data-bn="একটি কাজ বেছে নিন, মনোযোগ দিয়ে পড়ুন, আর অগ্রগতি উদ্‌যাপন করুন।">Choose one task, focus for a while, and celebrate your progress.</p></div>
+    <div class="stat"><strong id="completed-count">0</strong><span data-en="tasks completed" data-bn="টি কাজ সম্পন্ন">tasks completed</span></div>
+  </section>
 
-      <article class="card">
-        <h2>🗓️ Study planner</h2>
-        <p>Add a task and tick it off when you're done. Your list stays on this device.</p>
-        <form id="task-form">
-          <label for="task">Study task</label>
-          <input id="task" placeholder="e.g. Read chapter 2" required maxlength="100">
-          <button type="submit">Add task</button>
-        </form>
-        <ul id="tasks" class="tasks"></ul>
-      </article>
+  <div class="section-heading" id="tools"><div><p class="eyebrow" data-en="THE TOOLBOX" data-bn="সরঞ্জাম বাক্স">THE TOOLBOX</p><h2 data-en="Study smarter" data-bn="স্মার্টভাবে পড়ুন">Study smarter</h2></div></div>
+  <section class="grid">
+    <article class="card">
+      <div class="card-icon">🔤</div><h3 data-en="Vocabulary builder" data-bn="শব্দভাণ্ডার">Vocabulary builder</h3>
+      <p data-en="Search useful English words and learn their Bangla meanings." data-bn="প্রয়োজনীয় ইংরেজি শব্দ খুঁজুন এবং বাংলা অর্থ শিখুন।">Search useful English words and learn their Bangla meanings.</p>
+      <label for="word" data-en="Search a word" data-bn="একটি শব্দ লিখুন">Search a word</label>
+      <input id="word" placeholder="e.g. courage" autocomplete="off">
+      <button id="lookup" data-en="Find meaning" data-bn="অর্থ খুঁজুন">Find meaning</button>
+      <p id="meaning" class="result" aria-live="polite">Try: courage, learn, dream, success, kindness.</p>
+      <div id="word-list" class="chips"></div>
+    </article>
 
-      <article class="card">
-        <h2>➗ Quick calculator</h2>
-        <p>Calculate basic sums, differences, products and divisions.</p>
-        <div class="calc">
-          <input id="num1" type="number" placeholder="First number">
-          <select id="operator" aria-label="Operation">
-            <option value="+">+</option><option value="-">−</option>
-            <option value="*">×</option><option value="/">÷</option>
-          </select>
-          <input id="num2" type="number" placeholder="Second number">
-        </div>
-        <button id="calculate">Calculate</button>
-        <p id="answer" class="result" aria-live="polite">Your answer will appear here.</p>
-      </article>
+    <article class="card">
+      <div class="card-icon">📝</div><h3 data-en="Quick quiz" data-bn="ছোট কুইজ">Quick quiz</h3>
+      <p data-en="Test your English-Bangla vocabulary knowledge." data-bn="ইংরেজি-বাংলা শব্দের জ্ঞান যাচাই করুন।">Test your English-Bangla vocabulary knowledge.</p>
+      <p id="quiz-question" class="quiz-question">What does “courage” mean?</p>
+      <div id="quiz-options" class="options"></div>
+      <p id="quiz-feedback" class="result" aria-live="polite">Choose an answer to begin.</p>
+      <button id="next-question" class="secondary" data-en="Next question" data-bn="পরের প্রশ্ন">Next question</button>
+      <p class="score-line"><span data-en="Correct answers:" data-bn="সঠিক উত্তর:">Correct answers:</span> <strong id="score">0</strong></p>
+    </article>
 
-      <article class="card">
-        <h2>⏱️ Focus timer</h2>
-        <p>Try a 25-minute focus session, then take a short break.</p>
-        <div id="timer" class="timer" aria-live="polite">25:00</div>
-        <div class="button-row">
-          <button id="start">Start</button><button id="pause" class="secondary">Pause</button>
-          <button id="reset" class="secondary">Reset</button>
-        </div>
-      </article>
-    </section>
-    <section class="note">
-      <h2>Keep learning, one step at a time 🌱</h2>
-      <p>This is a beginner-friendly community project. You can suggest improvements, translate words, fix bugs, or add new study tools.</p>
-    </section>
-  </main>
-  <footer>Made for learners • Free and open source • <span id="year"></span></footer>
-  <script src="script.js"></script>
-</body>
-</html>
+    <article class="card">
+      <div class="card-icon">🗓️</div><h3 data-en="Study planner" data-bn="পড়ার পরিকল্পনা">Study planner</h3>
+      <p data-en="Add your study tasks and tick them off. Saved on this device." data-bn="পড়ার কাজ যোগ করুন এবং শেষ হলে টিক দিন। এই ডিভাইসে সংরক্ষিত থাকবে।">Add your study tasks and tick them off. Saved on this device.</p>
+      <form id="task-form"><label for="task" data-en="New task" data-bn="নতুন কাজ">New task</label><div class="inline"><input id="task" maxlength="100" required placeholder="e.g. Read science chapter"><button type="submit" data-en="Add" data-bn="যোগ">Add</button></div></form>
+      <ul id="tasks" class="tasks"></ul>
+    </article>
+
+    <article class="card">
+      <div class="card-icon">⏱️</div><h3 data-en="Focus timer" data-bn="মনোযোগ টাইমার">Focus timer</h3>
+      <p data-en="Try 25 minutes of focused study, then take a break." data-bn="২৫ মিনিট মনোযোগ দিয়ে পড়ুন, তারপর বিরতি নিন।">Try 25 minutes of focused study, then take a break.</p>
+      <div id="timer" class="timer" aria-live="polite">25:00</div>
+      <div class="button-row"><button id="start" data-en="Start" data-bn="শুরু">Start</button><button id="pause" class="secondary" data-en="Pause" data-bn="থামুন">Pause</button><button id="reset" class="secondary" data-en="Reset" data-bn="আবার">Reset</button></div>
+    </article>
+
+    <article class="card">
+      <div class="card-icon">➗</div><h3 data-en="Calculator" data-bn="ক্যালকুলেটর">Calculator</h3>
+      <p data-en="A quick helper for everyday calculations." data-bn="দৈনন্দিন হিসাবের সহজ সহায়ক।">A quick helper for everyday calculations.</p>
+      <div class="calc"><input id="num1" type="number" placeholder="First number" aria-label="First number"><select id="operator" aria-label="Operation"><option value="+">+</option><option value="-">−</option><option value="*">×</option><option value="/">÷</option></select><input id="num2" type="number" placeholder="Second number" aria-label="Second number"></div>
+      <button id="calculate" data-en="Calculate" data-bn="হিসাব করুন">Calculate</button><p id="answer" class="result" aria-live="polite">Your answer will appear here.</p>
+    </article>
+
+    <article class="card quote-card">
+      <div class="card-icon">🌱</div><h3 data-en="A little encouragement" data-bn="একটু উৎসাহ">A little encouragement</h3>
+      <blockquote id="quote" data-en="“The secret of getting ahead is getting started.”" data-bn="“এগিয়ে যাওয়ার প্রথম ধাপ হলো শুরু করা।”">“The secret of getting ahead is getting started.”</blockquote>
+      <p data-en="You do not need to be perfect. Just keep learning." data-bn="আপনাকে নিখুঁত হতে হবে না। শুধু শিখে যেতে থাকুন।">You do not need to be perfect. Just keep learning.</p>
+    </article>
+  </section>
+
+  <section class="contribute panel">
+    <div><p class="eyebrow" data-en="BUILT IN THE OPEN" data-bn="সবার জন্য উন্মুক্ত">BUILT IN THE OPEN</p>
+      <h2 data-en="Help this toolkit grow." data-bn="এই টুলকিটকে বড় করতে সাহায্য করুন।">Help this toolkit grow.</h2>
+      <p data-en="Found a bug or have an idea? Share a suggestion, improve a translation, or contribute code. Every helpful contribution matters." data-bn="কোনো সমস্যা পেয়েছেন বা নতুন ধারণা আছে? পরামর্শ দিন, অনুবাদ উন্নত করুন, অথবা কোডে অবদান রাখুন। প্রতিটি ভালো অবদান গুরুত্বপূর্ণ।">Found a bug or have an idea? Share a suggestion, improve a translation, or contribute code. Every helpful contribution matters.</p>
+      <a class="button-link" href="https://github.com/Tasin2080/Bangla-Study-Toolkit/issues" target="_blank" rel="noopener">Suggest an improvement ↗</a>
+    </div>
+    <div class="big-emoji">🤝</div>
+  </section>
+</main>
+<footer><span>📚 Bangla Study Toolkit</span><span data-en="Free to learn. Open to improve." data-bn="শেখার জন্য বিনামূল্যে। উন্নতির জন্য উন্মুক্ত।">Free to learn. Open to improve.</span></footer>
+<script src="script.js"></script>
+</body></html>

@@ -1,32 +1,33 @@
 # Bangla Study Toolkit
 
-A small, responsive, beginner-friendly collection of study tools for Bangla-speaking learners.
+A free, mobile-friendly study website for learners. It includes English–Bangla vocabulary, a vocabulary quiz, a study planner, a focus timer, and a calculator. The interface can switch between English and Bangla and includes a dark theme.
 
-## Features
-
-- English-to-Bangla mini vocabulary helper
-- Study task list saved in the browser's local storage
-- Basic calculator
-- 25-minute focus timer
-- Responsive layout for phones and computers
-
-## Run locally
-
-No installation is needed. Open `index.html` in a modern web browser.
+## Try it
+Open `index.html` in a modern browser. No installation or build process is required.
 
 ## Publish with GitHub Pages
+This repository is configured for GitHub Pages. In **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/(root)`, then save. GitHub will show the published URL on that page.
 
-1. Create a public repository on GitHub named `bangla-study-toolkit`.
-2. Upload `index.html`, `style.css`, and `script.js` (and this README).
-3. Open the repository's **Settings → Pages**.
-4. Under Build and deployment, choose **Deploy from a branch**.
-5. Select the `main` branch and `/ (root)` folder, then save.
-6. Wait for GitHub Pages to publish the site. The Pages URL will appear in Settings → Pages.
+## Contribute
+Ideas and improvements are welcome:
+- Add carefully checked English–Bangla vocabulary entries.
+- Improve accessibility and mobile usability.
+- Report bugs or suggest features through GitHub Issues.
+- Submit changes through a Pull Request.
 
-## Contributing
+Please keep translations respectful and accurate, avoid adding personal data, and test on a phone-sized screen.
 
-Contributions are welcome. You can improve translations, add study tools, fix bugs, or improve accessibility. Please test changes on both mobile and desktop before submitting them.
+## Privacy
+The study task list is stored locally in the visitor's browser using localStorage. This project does not include an account system or send task data to a server.
+
+## Roadmap
+- [x] Vocabulary lookup
+- [x] Study task list
+- [x] Focus timer and calculator
+- [x] Bangla/English interface toggle
+- [x] Vocabulary quiz and dark theme
+- [ ] More reviewed vocabulary and subject quizzes
+- [ ] Community-contributed learning resources
 
 ## License
-
-This project is licensed under the MIT License. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).

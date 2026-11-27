@@ -1,69 +1,46 @@
-const dictionary = {
-  knowledge: "জ্ঞান — information and understanding gained through learning.",
-  beautiful: "সুন্দর — pleasing to look at.",
-  book: "বই — a set of written or printed pages.",
-  school: "বিদ্যালয় / স্কুল — a place where students learn.",
-  friend: "বন্ধু — a person you know and like.",
-  water: "পানি / জল — the clear liquid we drink."
-};
+const words = [
+  {en:"courage",bn:"সাহস",meaning:"The ability to do something difficult or frightening."},
+  {en:"learn",bn:"শেখা",meaning:"To gain knowledge or a skill through study or experience."},
+  {en:"dream",bn:"স্বপ্ন",meaning:"A hope or ambition you want to achieve."},
+  {en:"success",bn:"সাফল্য",meaning:"The achievement of a goal."},
+  {en:"kindness",bn:"দয়া",meaning:"The quality of being friendly, generous and considerate."},
+  {en:"knowledge",bn:"জ্ঞান",meaning:"Information and understanding gained through learning."},
+  {en:"beautiful",bn:"সুন্দর",meaning:"Pleasing to look at."},
+  {en:"friend",bn:"বন্ধু",meaning:"A person you know and like."},
+  {en:"努力",bn:"প্রচেষ্টা",meaning:"An effort made to do something."},
+  {en:"honest",bn:"সৎ",meaning:"Truthful and fair."}
+];
+let lang="en";
+const $=id=>document.getElementById(id);
+function tr(en,bn){return lang==="bn"?bn:en}
+function showWord(w){$("meaning").textContent=`${w.en} — ${w.bn}. ${w.meaning}`}
+$("lookup").addEventListener("click",()=>{const q=$("word").value.trim().toLowerCase();const w=words.find(x=>x.en===q);$("meaning").textContent=w?`${w.en} — ${w.bn}. ${w.meaning}`:tr("Not in the mini dictionary yet. Suggest a word to add!","এই ছোট অভিধানে শব্দটি নেই। নতুন শব্দ যোগ করার পরামর্শ দিন!")});
+$("word").addEventListener("keydown",e=>{if(e.key==="Enter")$("lookup").click()});
+words.slice(0,6).forEach(w=>{const b=document.createElement("button");b.className="chip";b.textContent=w.en;b.addEventListener("click",()=>{$("word").value=w.en;showWord(w)});$("word-list").append(b)});
 
-document.getElementById("lookup").addEventListener("click", () => {
-  const word = document.getElementById("word").value.trim().toLowerCase();
-  const output = document.getElementById("meaning");
-  output.textContent = word ? (dictionary[word] || "Not in this small demo dictionary yet. You can add it in script.js!") : "Please enter a word.";
-});
-document.getElementById("word").addEventListener("keydown", e => {
-  if (e.key === "Enter") document.getElementById("lookup").click();
-});
-
-const taskForm = document.getElementById("task-form");
-const taskInput = document.getElementById("task");
-const taskList = document.getElementById("tasks");
-let tasks = [];
-try { tasks = JSON.parse(localStorage.getItem("bst-tasks") || "[]"); } catch { tasks = []; }
-function saveTasks() { localStorage.setItem("bst-tasks", JSON.stringify(tasks)); }
-function renderTasks() {
-  taskList.innerHTML = "";
-  tasks.forEach((task, index) => {
-    const li = document.createElement("li");
-    const label = document.createElement("label");
-    const checkbox = document.createElement("input");
-    checkbox.type = "checkbox"; checkbox.checked = task.done;
-    checkbox.addEventListener("change", () => { tasks[index].done = checkbox.checked; saveTasks(); renderTasks(); });
-    label.className = task.done ? "done" : "";
-    label.append(checkbox, document.createTextNode(task.text));
-    const remove = document.createElement("button");
-    remove.type = "button"; remove.textContent = "Remove"; remove.className = "secondary";
-    remove.addEventListener("click", () => { tasks.splice(index, 1); saveTasks(); renderTasks(); });
-    li.append(label, " ", remove); taskList.append(li);
-  });
+let tasks=[];try{tasks=JSON.parse(localStorage.getItem("bst-v2-tasks")||"[]")}catch{tasks=[]}
+function saveTasks(){localStorage.setItem("bst-v2-tasks",JSON.stringify(tasks))}
+function renderTasks(){
+  $("tasks").replaceChildren();let completed=0;
+  tasks.forEach((t,i)=>{if(t.done)completed++;const li=document.createElement("li"),label=document.createElement("label"),check=document.createElement("input"),span=document.createElement("span"),remove=document.createElement("button");
+    check.type="checkbox";check.checked=t.done;span.textContent=t.text;span.className=t.done?"done":"";
+    check.addEventListener("change",()=>{tasks[i].done=check.checked;saveTasks();renderTasks()});
+    label.append(check,span);remove.textContent="×";remove.className="remove";remove.setAttribute("aria-label",tr("Remove task","কাজ মুছুন"));remove.addEventListener("click",()=>{tasks.splice(i,1);saveTasks();renderTasks()});li.append(label,remove);$("tasks").append(li)});
+  $("completed-count").textContent=completed;
 }
-taskForm.addEventListener("submit", e => {
-  e.preventDefault(); const text = taskInput.value.trim(); if (!text) return;
-  tasks.push({text, done:false}); saveTasks(); renderTasks(); taskInput.value = "";
-});
-renderTasks();
+$("task-form").addEventListener("submit",e=>{e.preventDefault();const v=$("task").value.trim();if(!v)return;tasks.push({text:v,done:false});saveTasks();renderTasks();$("task").value=""});renderTasks();
 
-document.getElementById("calculate").addEventListener("click", () => {
-  const a = Number(document.getElementById("num1").value);
-  const b = Number(document.getElementById("num2").value);
-  const op = document.getElementById("operator").value;
-  if (document.getElementById("num1").value === "" || document.getElementById("num2").value === "") {
-    document.getElementById("answer").textContent = "Enter both numbers first."; return;
-  }
-  if (op === "/" && b === 0) { document.getElementById("answer").textContent = "Cannot divide by zero."; return; }
-  const result = op === "+" ? a+b : op === "-" ? a-b : op === "*" ? a*b : a/b;
-  document.getElementById("answer").textContent = `Answer: ${Number(result.toFixed(8))}`;
-});
+const questions=words.slice(0,8);let qIndex=0,score=0,answered=false;
+function renderQuiz(){answered=false;const w=questions[qIndex%questions.length];$("quiz-question").textContent=tr(`What does “${w.en}” mean?`,`“${w.en}” শব্দের অর্থ কী?`);$("quiz-feedback").textContent=tr("Choose an answer.","একটি উত্তর বেছে নিন।");$("quiz-options").replaceChildren();
+  const choices=[w,...questions.filter(x=>x!==w).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
+  choices.forEach(c=>{const b=document.createElement("button");b.textContent=lang==="bn"?c.bn:c.bn;b.addEventListener("click",()=>{if(answered)return;answered=true;if(c===w){score++;$("score").textContent=score;$("quiz-feedback").textContent=tr("Correct! Well done. 🎉","সঠিক! খুব ভালো করেছেন। 🎉");b.classList.add("correct")}else{$("quiz-feedback").textContent=tr(`Not quite. Correct answer: ${w.bn}.` ,`সঠিক উত্তর: ${w.bn}।`);b.classList.add("wrong")} });$("quiz-options").append(b)})}
+$("next-question").addEventListener("click",()=>{qIndex++;renderQuiz()});renderQuiz();
 
-let remaining = 25 * 60, interval = null;
-const timerDisplay = document.getElementById("timer");
-function showTime() { timerDisplay.textContent = `${String(Math.floor(remaining/60)).padStart(2,"0")}:${String(remaining%60).padStart(2,"0")}`; }
-document.getElementById("start").addEventListener("click", () => {
-  if (interval) return;
-  interval = setInterval(() => { remaining--; showTime(); if (remaining <= 0) { clearInterval(interval); interval = null; alert("Focus session complete. Great work!"); } }, 1000);
-});
-document.getElementById("pause").addEventListener("click", () => { clearInterval(interval); interval = null; });
-document.getElementById("reset").addEventListener("click", () => { clearInterval(interval); interval = null; remaining = 25*60; showTime(); });
-showTime();
-document.getElementById("year").textContent = new Date().getFullYear();
+let remaining=1500,interval=null;function showTime(){$("timer").textContent=`${String(Math.floor(remaining/60)).padStart(2,"0")}:${String(remaining%60).padStart(2,"0")}`}
+$("start").addEventListener("click",()=>{if(interval)return;interval=setInterval(()=>{remaining--;showTime();if(remaining<=0){clearInterval(interval);interval=null;alert(tr("Focus session complete. Take a short break!","পড়ার সময় শেষ। এবার একটু বিরতি নিন!"))}},1000)});
+$("pause").addEventListener("click",()=>{clearInterval(interval);interval=null});$("reset").addEventListener("click",()=>{clearInterval(interval);interval=null;remaining=1500;showTime()});showTime();
+
+$("calculate").addEventListener("click",()=>{const x=$("num1").value,y=$("num2").value,op=$("operator").value;if(x===""||y===""){$("answer").textContent=tr("Enter both numbers first.","আগে দুটি সংখ্যা লিখুন।");return}const a=Number(x),b=Number(y);if(op==="/"&&b===0){$("answer").textContent=tr("Cannot divide by zero.","শূন্য দিয়ে ভাগ করা যায় না।");return}const r=op==="+"?a+b:op==="-"?a-b:op==="*"?a*b:a/b;$("answer").textContent=tr(`Answer: ${Number(r.toFixed(8))}`,`উত্তর: ${Number(r.toFixed(8))}`)});
+
+$("language").addEventListener("click",()=>{lang=lang==="en"?"bn":"en";document.documentElement.lang=lang;$("language").textContent=lang==="bn"?"English":"বাংলা";document.body.classList.toggle("bn",lang==="bn");document.querySelectorAll("[data-en][data-bn]").forEach(el=>el.textContent=el.dataset[lang]);$("word").placeholder=tr("e.g. courage","যেমন: courage");$("task").placeholder=tr("e.g. Read science chapter","যেমন: বিজ্ঞান অধ্যায় পড়া");$("num1").placeholder=tr("First number","প্রথম সংখ্যা");$("num2").placeholder=tr("Second number","দ্বিতীয় সংখ্যা");renderQuiz()});
+$("theme").addEventListener("click",()=>{document.body.classList.toggle("dark");$("theme").textContent=document.body.classList.contains("dark")?"☀️":"🌙"});
